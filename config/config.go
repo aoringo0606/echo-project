@@ -12,7 +12,7 @@ type Config struct {
 
 func Load() (Config, error) {
 	authToken, ok := os.LookupEnv("AUTH_TOKEN")
-	if !ok {
+	if !ok || authToken == "" {
 		return Config{}, fmt.Errorf("AUTH_TOKEN is required")
 	}
 
