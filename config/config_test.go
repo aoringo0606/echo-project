@@ -8,7 +8,7 @@ import (
 func TestLoad(t *testing.T) {
 	tests := []struct {
 		name string
-		authToekn string
+		authToken string
 		unsetToken bool
 		dbPath string
 		expected Config
@@ -16,7 +16,7 @@ func TestLoad(t *testing.T) {
 	}{
 		{
 			name: "success",
-			authToekn: "test-token",
+			authToken: "test-token",
 			unsetToken: false,
 			dbPath: "test.db",
 			expected: Config{
@@ -27,7 +27,7 @@ func TestLoad(t *testing.T) {
 		},
 		{
 			name: "default DB path",
-			authToekn: "test-token",
+			authToken: "test-token",
 			unsetToken: false,
 			dbPath: "",
 			expected: Config{
@@ -45,7 +45,7 @@ func TestLoad(t *testing.T) {
 		},
 		{
 			name: "empty token",
-			authToekn: "",
+			authToken: "",
 			unsetToken: false,
 			dbPath: "test.db",
 			expected: Config{},
@@ -55,7 +55,7 @@ func TestLoad(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T){
-			t.Setenv("AUTH_TOKEN", tt.authToekn)
+			t.Setenv("AUTH_TOKEN", tt.authToken)
 			t.Setenv("DB_PATH", tt.dbPath)
 
 			if tt.unsetToken {
